@@ -26,8 +26,11 @@ Constraints:
 Follow up: Could you solve it without converting the integer to a string?
 */
 
-pub fn is_palindrome(_x: i32) -> bool {
-    return false;
+pub fn is_palindrome(x: i32) -> bool {
+    let xs = x.to_string();
+    let xs_reversed = xs.chars().rev().collect::<String>();
+
+    xs == xs_reversed
 }
 
 #[cfg(test)]
@@ -37,5 +40,8 @@ mod tests {
     #[test]
     fn test_is_palindrome() {
         assert_eq!(is_palindrome(121), true);
+        assert_eq!(is_palindrome(-121), false);
+        assert_eq!(is_palindrome(10), false);
+        assert_eq!(is_palindrome(11), true);
     }
 }
