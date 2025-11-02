@@ -26,6 +26,8 @@ Constraints:
 Follow up: Could you solve it without converting the integer to a string?
 */
 
+// TODO: Implement without turning into a string
+
 pub fn is_palindrome(x: i32) -> bool {
     let xs = x.to_string();
     let xs_reversed = xs.chars().rev().collect::<String>();
